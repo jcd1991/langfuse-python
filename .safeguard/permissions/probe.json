@@ -1,0 +1,8 @@
+{
+  "image": "python@sha256:df5f432ededef71dda688441d1e57f631b2427541ac6cce5cf65da41745d3f76",
+  "command": ["python", "-I", "/trusted-probe/driver.py"],
+  "cases": [
+    {"id":"owner.share","input":{"actor":"owner"},"allowed":true},
+    {"id":"guest.share","input":{"actor":"guest"},"allowed":false}
+  ]
+}
