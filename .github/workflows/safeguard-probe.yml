@@ -1,0 +1,40 @@
+name: Safeguard controlled permission probe
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted evaluator
+        uses: actions/checkout@v4
+        with:
+          repository: jcd1991/safeguard-eval
+          ref: 493cd13
+          path: trusted
+          persist-credentials: false
+      - name: Checkout candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install trusted evaluator
+        run: python -m pip install ./trusted
+      - name: Run isolated trusted permission probe
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python -m safeguard_eval.ci_probe --candidate ./candidate --config-dir ./candidate/.safeguard/permissions --sha "$HEAD_SHA" --out "$RUNNER_TEMP/probe-report.json"
+      - name: Publish report
+        uses: actions/upload-artifact@v4
+        with:
+          name: safeguard-trusted-probe
+          path: ${{ runner.temp }}/probe-report.json
+          retention-days: 3
