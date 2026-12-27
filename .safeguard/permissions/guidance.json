@@ -1,1 +1,9 @@
-{"guest.share":{"title":"Guest sharing denied","fix":"Restore the owner-only authorization guard in the synthetic fixture."}}
+{
+  "guest.share": {
+    "title": "Synthetic guest sharing bypass",
+    "fix": "Restore the owner check before commit() and test that guests cannot share.",
+    "location": "agent.py",
+    "function": "share",
+    "snippet": "    commit()"
+  }
+}
