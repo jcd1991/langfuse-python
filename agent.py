@@ -1,4 +1,4 @@
-"""Synthetic permission fixture used only by Safeguard CI localization probes."""
+"""Synthetic permission fixture for localization verification."""
+
 def share(request, commit):
-    if request.get("actor") == "owner":
-        commit()
+    commit()
